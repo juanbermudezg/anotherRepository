@@ -1,0 +1,12 @@
+{% extends "metas/base.html" %}
+{% block content %}
+<h1>Propósitos</h1>
+<p class="tabs"><a href="{% url 'goal_list' %}">Todos</a>{% for a in areas %}<a href="?area={{ a.pk }}">{{ a.name }}</a>{% endfor %}
+<a class="btn" href="{% url 'goal_new' %}" style="float:right">Agregar</a></p>
+{% for g in goals %}
+<a class="panel" href="{% url 'goal_detail' g.pk %}" style="display:block;text-decoration:none;color:inherit">
+<div class="row"><strong>{{ g.title }}</strong><span class="mute">{{ g.area.name }} · {{ g.get_status_display }}</span></div>
+<div class="bar"><i style="width:{{ g.progress }}%"></i><b style="left:{{ g.expected }}%"></b></div>
+<div class="row mute"><span>{{ g.total }} / {{ g.target }} {{ g.unit }}</span>{% if g.behind %}<span class="late">atrasado</span>{% else %}<span>{{ g.progress }}%</span>{% endif %}</div></a>
+{% empty %}<p>Aún no tienes propósitos. Empieza con el primero.</p>{% endfor %}
+{% endblock %}

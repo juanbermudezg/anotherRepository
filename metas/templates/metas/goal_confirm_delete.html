@@ -1,0 +1,5 @@
+{% extends "metas/base.html" %}
+{% block content %}<h1>Eliminar propósito</h1>
+<p>Vas a eliminar <strong>{{ goal.title }}</strong> con todos sus avances y recordatorios. No se puede deshacer.</p>
+<form method="post">{% csrf_token %}<button>Eliminar propósito</button> <a href="{% url 'goal_detail' goal.pk %}">Cancelar</a></form>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "metas/base.html" %}
+{% block content %}
+<h1>Auditoría</h1>
+<h2>Propósitos que van atrasados</h2>
+{% for g in atrasadas %}<div class="panel"><a href="{% url 'goal_detail' g.pk %}">{{ g.title }}</a>
+<span class="mute">lleva {{ g.progress }}%, debería ir en {{ g.expected }}%</span></div>
+{% empty %}<p>Ninguno va atrasado.</p>{% endfor %}
+<h2>Nueva revisión</h2>
+<form method="post" class="panel">{% csrf_token %}{{ form.as_p }}<button>Guardar revisión</button></form>
+<h2>Revisiones anteriores</h2>
+{% for r in reviews %}<div class="panel"><div class="row"><strong>{{ r.period }}</strong><span class="mute">nota {{ r.score }}/10 · {{ r.date|date:"j M Y" }}</span></div>
+<p><b>Bien:</b> {{ r.wins|linebreaksbr }}</p><p><b>Mal:</b> {{ r.fails|linebreaksbr }}</p><p><b>Ajuste:</b> {{ r.adjust|linebreaksbr }}</p></div>
+{% empty %}<p>Aún no hay revisiones. Haz la primera el último domingo del mes.</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "metas/base.html" %}
+{% block content %}<h1>Crear cuenta</h1>
+<form method="post" class="panel" style="max-width:420px">{% csrf_token %}{{ form.as_p }}<button>Crear cuenta</button></form>
+<p>¿Ya tienes cuenta? <a href="{% url 'login' %}">Entrar</a></p>
+{% endblock %}

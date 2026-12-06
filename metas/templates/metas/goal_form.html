@@ -1,0 +1,6 @@
+{% extends "metas/base.html" %}
+{% block content %}
+<h1>{% if goal %}Editar propósito{% else %}Nuevo propósito{% endif %}</h1>
+{% if sin_areas %}<p class="panel">Primero crea un área en <a href="{% url 'areas' %}">Áreas</a>.</p>{% endif %}
+<form method="post" class="panel">{% csrf_token %}{{ form.as_p }}<button>Guardar propósito</button></form>
+{% endblock %}

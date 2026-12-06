@@ -1,0 +1,9 @@
+{% extends "metas/base.html" %}
+{% block content %}
+<h1>Cronograma 2027</h1>
+<div class="scroll"><table>
+<tr><th>Propósito</th>{% for m in meses %}<th class="cell">{{ m }}</th>{% endfor %}</tr>
+{% for r in rows %}<tr><td><a href="{% url 'goal_detail' r.goal.pk %}">{{ r.goal.title }}</a></td>
+{% for on in r.cells %}<td class="cell {% if on %}on{% endif %} {% if forloop.counter == mes_actual %}now{% endif %}"></td>{% endfor %}</tr>
+{% empty %}<tr><td>Sin propósitos todavía.</td></tr>{% endfor %}</table></div>
+{% endblock %}

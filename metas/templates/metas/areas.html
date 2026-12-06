@@ -1,0 +1,7 @@
+{% extends "metas/base.html" %}
+{% block content %}<h1>Áreas</h1>
+<form method="post" class="panel" style="max-width:420px">{% csrf_token %}{{ form.as_p }}<button>Agregar área</button></form>
+{% for a in areas %}<div class="panel row"><span>{{ a.name }}</span>
+<form method="post" action="{% url 'area_delete' a.pk %}">{% csrf_token %}<button style="background:none;color:var(--warn);padding:0">Eliminar</button></form></div>
+{% empty %}<p>No tienes áreas. Agrega la primera arriba.</p>{% endfor %}
+{% endblock %}

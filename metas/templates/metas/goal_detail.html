@@ -1,0 +1,18 @@
+{% extends "metas/base.html" %}
+{% block content %}
+<h1>{{ goal.title }}</h1>
+<p class="mute">{{ goal.area.name }} · {{ goal.get_status_display }} · {{ goal.start|date:"j M Y" }} a {{ goal.due|date:"j M Y" }} · <a href="{% url 'goal_edit' goal.pk %}">Editar</a> · <a href="{% url 'goal_delete' goal.pk %}">Eliminar</a></p>
+<div class="panel"><div class="bar"><i style="width:{{ goal.progress }}%"></i><b style="left:{{ goal.expected }}%"></b></div>
+<div class="row mute"><span>{{ goal.total }} / {{ goal.target }} {{ goal.unit }}</span><span>{{ goal.progress }}% (esperado {{ goal.expected }}%)</span></div></div>
+{% if goal.why %}<h2>Por qué</h2><p>{{ goal.why|linebreaksbr }}</p>{% endif %}
+{% if goal.plan %}<h2>Cómo</h2><p>{{ goal.plan|linebreaksbr }}</p>{% endif %}
+<h2>Registrar avance</h2>
+<form method="post" class="panel">{% csrf_token %}{{ form.as_p }}<button>Registrar avance</button></form>
+<h2>Recordatorios por correo</h2>
+{% for r in reminders %}<div class="panel row"><span>{{ r.remind_on|date:"j M Y" }} {{ r.get_repeat_display }} <span class="mute">{{ r.message }}</span></span>
+<form method="post" action="{% url 'reminder_delete' r.pk %}">{% csrf_token %}<button style="background:none;color:var(--warn);padding:0">Quitar</button></form></div>{% endfor %}
+<form method="post" class="panel">{% csrf_token %}{{ rform.as_p }}<button>Guardar recordatorio</button></form>
+<h2>Historial</h2>
+<table>{% for c in checkins %}<tr><td>{{ c.date|date:"j M Y" }}</td><td>+{{ c.amount }} {{ goal.unit }}</td><td class="mute">{{ c.note }}</td></tr>
+{% empty %}<tr><td>Todavía no hay avances. Registra el primero arriba.</td></tr>{% endfor %}</table>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "metas/base.html" %}
+{% block content %}
+<h1>Cómo voy</h1>
+<p class="mute">{{ logradas }} de {{ total }} propósitos logrados. La marca vertical en cada barra es dónde deberías ir según la fecha.</p>
+{% if atrasadas %}
+<div class="panel"><strong>{{ atrasadas|length }} propósito{{ atrasadas|length|pluralize }} atrasado{{ atrasadas|length|pluralize }}</strong>
+<ul>{% for g in atrasadas %}<li><a href="{% url 'goal_detail' g.pk %}">{{ g.title }}</a> <span class="mute">({{ g.progress }}% de {{ g.expected }}% esperado)</span></li>{% endfor %}</ul></div>
+{% endif %}
+{% if proximos %}<h2>Próximos recordatorios</h2>{% for r in proximos %}<p>{{ r.remind_on|date:"j M" }} · <a href="{% url 'goal_detail' r.goal.pk %}">{{ r.goal.title }}</a></p>{% endfor %}{% endif %}
+<h2>Por área</h2>
+<div class="grid">{% for a in areas %}
+<a class="panel" href="{% url 'goal_list' %}?area={{ a.pk }}" style="text-decoration:none;color:inherit">
+<div class="row"><strong>{{ a.label }}</strong><span class="mute">{{ a.n }} activas</span></div>
+<div class="bar"><i style="width:{{ a.avg }}%"></i></div><div class="mute">{{ a.avg }}% promedio</div></a>{% endfor %}</div>
+<p><a class="btn" href="{% url 'goal_new' %}">Agregar propósito</a></p>
+{% endblock %}
